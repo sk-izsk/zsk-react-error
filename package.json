@@ -1,0 +1,50 @@
+{
+  "name": "zsk-react-error",
+  "version": "0.0.1",
+  "description": "Reusable React error boundary wrapper package",
+  "keywords": [
+    "react",
+    "error-boundary",
+    "errors",
+    "typescript",
+    "npm-package"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "bunx tsc -p tsconfig.json",
+    "lint": "oxlint . --config .oxlintrc.json",
+    "lint:fix": "oxlint . --fix --config .oxlintrc.json",
+    "format": "oxfmt . --config .oxfmtrc.json --write",
+    "format:check": "oxfmt . --config .oxfmtrc.json --check",
+    "typecheck": "bunx tsc --noEmit",
+    "test": "echo \"No tests yet\"",
+    "clean": "rm -rf dist",
+    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run clean && bun run build && npm pack --dry-run",
+    "prepublishOnly": "bun run verify",
+    "publish:release": "bun publish",
+    "release": "bun run verify && bun publish"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "oxfmt": "^0.40.0",
+    "oxlint": "^0.17.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "bun@1.2.5"
+}
