@@ -3,17 +3,17 @@
   "version": "0.0.1",
   "description": "Reusable React error boundary wrapper package",
   "keywords": [
-    "react",
     "error-boundary",
     "errors",
-    "typescript",
-    "npm-package"
+    "npm-package",
+    "react",
+    "typescript"
   ],
   "license": "MIT",
-  "type": "module",
   "files": [
     "dist"
   ],
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -29,22 +29,32 @@
     "format": "oxfmt . --config .oxfmtrc.json --write",
     "format:check": "oxfmt . --config .oxfmtrc.json --check",
     "typecheck": "bunx tsc --noEmit",
-    "test": "echo \"No tests yet\"",
+    "test": "vitest",
+    "test:watch": "vitest",
     "clean": "rm -rf dist",
-    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run clean && bun run build && npm pack --dry-run",
+    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run clean && bun run build && npm pack --dry-run",
     "prepublishOnly": "bun run verify",
     "publish:release": "bun publish",
     "release": "bun run verify && bun publish"
   },
-  "peerDependencies": {
-    "react": ">=18"
+  "dependencies": {
+    "zustand": "^5.0.12"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
+    "jsdom": "^29.0.1",
     "oxfmt": "^0.40.0",
     "oxlint": "^0.17.0",
-    "typescript": "^5.9.0"
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
   },
   "packageManager": "bun@1.2.5"
 }
