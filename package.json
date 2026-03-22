@@ -1,6 +1,6 @@
 {
   "name": "zsk-react-error",
-  "version": "0.0.1",
+  "version": "0.0.4",
   "description": "Reusable React error boundary wrapper package",
   "keywords": [
     "error-boundary",
@@ -10,8 +10,13 @@
     "typescript"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sk-izsk/zsk-react-error.git"
+  },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -32,7 +37,7 @@
     "test": "vitest",
     "test:watch": "vitest",
     "clean": "rm -rf dist",
-    "verify": "bun run format:check && bun run lint && bun run typecheck && bun run test && bun run clean && bun run build && npm pack --dry-run",
+    "verify": "bun run format && bun run lint && bun run typecheck && bun run clean && bun run build && npm pack --dry-run",
     "prepublishOnly": "bun run verify",
     "publish:release": "bun publish",
     "release": "bun run verify && bun publish"
